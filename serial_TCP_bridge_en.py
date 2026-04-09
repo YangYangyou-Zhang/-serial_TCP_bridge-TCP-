@@ -7,6 +7,18 @@ import select
 import threading
 import time
 
+import sys
+import os
+def resource_path(relative_path):
+    """ Obtain the absolute path of resources, 
+    supporting both the development environment and 
+    the PyInstaller packaging environment """
+    if hasattr(sys, '_MEIPASS'):  # packaging environment
+        base_path = sys._MEIPASS
+    else:  # development environment
+        base_path = os.path.abspath(".")
+    return os.path.join(base_path, relative_path)
+
 class SerialTcpBridge:
     def __init__(self, ui_callback=None):
         self.ser = None
@@ -148,6 +160,10 @@ class SerialTcpBridgeUI:
         self.bridge = SerialTcpBridge(ui_callback=self.update_ui)
         self.root.title("Serial-TCP Bridge")
         self.root.geometry("350x450")
+        try:
+            self.root.iconbitmap(resource_path("BL1.ico"))
+        except:
+            pass
         
         # Create main frame
         mainframe = ttk.Frame(root, padding="10")
