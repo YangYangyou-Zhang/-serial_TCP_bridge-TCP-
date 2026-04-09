@@ -1,5 +1,6 @@
 项目名称
 串口TCP桥 (Serial TCP Bridge)
+归属于OpenIPIS子项目 Belongs to the OpenIPIS sub-project
 
 项目描述
 该项目是一个用于将串口数据转发到TCP接口服务器或创建本地TCP服务器以提供串口与TCP转换连接的工具。当前版本主要用于解决在某些地面站通过USB连接ELRS时导致高频头重启断连的问题。
